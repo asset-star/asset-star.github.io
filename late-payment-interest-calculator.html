@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late Payment Interest Calculator — Practical Calculators</title><meta name="description" content="Interest owed on an overdue invoice, per day and in total."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;color:#1a1a1a;background:#f6f6f4;margin:0}header{background:#102a43;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:400;margin-left:16px;font-size:.95rem}main{max-width:760px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0}.card a{color:#0b5cad}footer{max-width:760px;margin:0 auto;padding:18px;color:#555;font-size:.9rem;border-top:1px solid #ddd}.disc{background:#fff8e1;border:1px solid #e6c87a;border-radius:8px;padding:10px 14px;font-size:.92rem}</style></head>
+<body><header><a href="/">Practical Calculators · Tested AI Micro Tools</a><nav style="display:inline"><a href="/">Tools</a><a href="https://practical-calculators.blogspot.com">Blog</a></nav></header>
+<main><h1>Late Payment Interest Calculator</h1><p>Interest owed on an overdue invoice, per day and in total.</p><div class='card'><!-- Late payment interest calculator for Practical Calculators post 1.
+     Self-contained, runs in browser, no data leaves the page.
+     Verified 2026-12-13: 3000 @ 12% x 45d = $44.38; per day $0.99. -->
+<div class="pc-calc" style="border:1px solid #ddd;border-radius:8px;padding:16px;max-width:480px;font-family:inherit">
+  <label>Unpaid balance ($)<br><input id="pc-bal" type="number" value="3000" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Annual interest rate (%)<br><input id="pc-rate" type="number" value="12" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Days late (from due date)<br><input id="pc-days" type="number" value="45" min="0" step="1" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <div id="pc-out" style="font-size:1.05em;line-height:1.6"></div>
+  <p style="font-size:.85em;color:#666;margin:8px 0 0">Simple interest, 365-day year. Runs in your browser; nothing you type is sent anywhere.</p>
+</div>
+<script>
+(function(){
+  var bal=document.getElementById('pc-bal'),rate=document.getElementById('pc-rate'),
+      days=document.getElementById('pc-days'),out=document.getElementById('pc-out');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var b=parseFloat(bal.value),r=parseFloat(rate.value),d=parseFloat(days.value);
+    if(!(b>=0)||!(r>=0)||!(d>=0)){out.textContent='Enter the balance, rate and days late.';return;}
+    var perDay=b*(r/100)/365, interest=perDay*d;
+    out.innerHTML='Interest per day: <strong>'+fmt(perDay)+'</strong><br>'+
+      'Interest for '+d+' days: <strong>'+fmt(interest)+'</strong><br>'+
+      'Total now due: <strong>'+fmt(b+interest)+'</strong>';
+  }
+  [bal,rate,days].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</div><p>More context and templates: <a href='https://practical-calculators.blogspot.com'>read the guide on the blog</a>.</p></main>
+<footer>Free tools from <a href="https://practical-calculators.blogspot.com">Practical Calculators</a> and <a href="https://tested-ai-micro-tools.blogspot.com">Tested AI Micro Tools</a>. Educational estimates only — check your contract and local rules before acting.</footer>
+</body></html>

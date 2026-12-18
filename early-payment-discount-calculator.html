@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Early Payment Discount Calculator (2/10 Net 30) — Practical Calculators</title><meta name="description" content="What a 2/10 Net 30 discount really costs as an annual rate."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;color:#1a1a1a;background:#f6f6f4;margin:0}header{background:#102a43;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:400;margin-left:16px;font-size:.95rem}main{max-width:760px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0}.card a{color:#0b5cad}footer{max-width:760px;margin:0 auto;padding:18px;color:#555;font-size:.9rem;border-top:1px solid #ddd}.disc{background:#fff8e1;border:1px solid #e6c87a;border-radius:8px;padding:10px 14px;font-size:.92rem}</style></head>
+<body><header><a href="/">Practical Calculators · Tested AI Micro Tools</a><nav style="display:inline"><a href="/">Tools</a><a href="https://practical-calculators.blogspot.com">Blog</a></nav></header>
+<main><h1>Early Payment Discount Calculator (2/10 Net 30)</h1><p>What a 2/10 Net 30 discount really costs as an annual rate.</p><div class='card'><!-- Early payment discount calculator for Practical Calculators post 2.
+     Self-contained, runs in browser, no data leaves the page.
+     Verified 2026-12-13: 2/10 net 30 on $3,000 = $60 discount, $2,940 paid,
+     37.24% simple annual. -->
+<div class="pc-calc" style="border:1px solid #ddd;border-radius:8px;padding:16px;max-width:480px;font-family:inherit">
+  <label>Invoice amount ($)<br><input id="pc-inv" type="number" value="3000" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Discount for early payment (%)<br><input id="pc-disc" type="number" value="2" min="0" max="99" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Pay within (days) to get the discount<br><input id="pc-ddays" type="number" value="10" min="0" step="1" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Normal due date (net days)<br><input id="pc-net" type="number" value="30" min="0" step="1" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <div id="pc-out" style="font-size:1.05em;line-height:1.6"></div>
+  <p style="font-size:.85em;color:#666;margin:8px 0 0">Simple annual rate, 365-day year. Runs in your browser; nothing you type is sent anywhere.</p>
+</div>
+<script>
+(function(){
+  var inv=document.getElementById('pc-inv'),disc=document.getElementById('pc-disc'),
+      ddays=document.getElementById('pc-ddays'),net=document.getElementById('pc-net'),
+      out=document.getElementById('pc-out');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var a=parseFloat(inv.value),d=parseFloat(disc.value),
+        dd=parseFloat(ddays.value),n=parseFloat(net.value);
+    if(!(a>=0)||!(d>=0&&d<100)||!(dd>=0)||!(n>dd)){
+      out.textContent='Enter the invoice amount, discount, and both day counts (net days must be more than the discount days).';return;}
+    var early=n-dd, amount=a*d/100, paid=a-amount,
+        annual=(d/(100-d))*(365/early)*100;
+    out.innerHTML='Discount taken: <strong>'+fmt(amount)+'</strong><br>'+
+      'Amount paid early: <strong>'+fmt(paid)+'</strong><br>'+
+      'Days early: <strong>'+early+'</strong><br>'+
+      'Annualised rate: <strong>'+annual.toFixed(2)+'% a year</strong>';
+  }
+  [inv,disc,ddays,net].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</div><p>More context and templates: <a href='https://practical-calculators.blogspot.com'>read the guide on the blog</a>.</p></main>
+<footer>Free tools from <a href="https://practical-calculators.blogspot.com">Practical Calculators</a> and <a href="https://tested-ai-micro-tools.blogspot.com">Tested AI Micro Tools</a>. Educational estimates only — check your contract and local rules before acting.</footer>
+</body></html>

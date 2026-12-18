@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Rate Calculator — Practical Calculators</title><meta name="description" content="Work out the hourly rate that covers income, expenses, tax and unpaid time."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;color:#1a1a1a;background:#f6f6f4;margin:0}header{background:#102a43;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:400;margin-left:16px;font-size:.95rem}main{max-width:760px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0}.card a{color:#0b5cad}footer{max-width:760px;margin:0 auto;padding:18px;color:#555;font-size:.9rem;border-top:1px solid #ddd}.disc{background:#fff8e1;border:1px solid #e6c87a;border-radius:8px;padding:10px 14px;font-size:.92rem}</style></head>
+<body><header><a href="/">Practical Calculators · Tested AI Micro Tools</a><nav style="display:inline"><a href="/">Tools</a><a href="https://practical-calculators.blogspot.com">Blog</a></nav></header>
+<main><h1>Freelance Rate Calculator</h1><p>Work out the hourly rate that covers income, expenses, tax and unpaid time.</p><div class='card'><style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; color: #1a1a1a; background: #f6f6f4; margin: 0; padding: 24px 16px; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 28px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  p { margin: 0 0 14px; }
+  .sub { color: #555; }
+  label { display: block; font-weight: 600; margin: 16px 0 4px; }
+  .hint { font-weight: 400; color: #666; font-size: 0.9rem; }
+  input { width: 100%; padding: 10px 12px; font-size: 1rem; border: 1px solid #999; border-radius: 8px; }
+  input:focus { outline: 3px solid #bcd6ff; border-color: #2456c8; }
+  button { margin-top: 20px; width: 100%; padding: 12px; font-size: 1.05rem; font-weight: 700; color: #fff; background: #2456c8; border: none; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #1a44a3; }
+  #error { color: #a10000; font-weight: 600; margin-top: 12px; }
+  #results { display: none; margin-top: 24px; border-top: 2px solid #eee; padding-top: 16px; }
+  #results h2 { font-size: 1.25rem; margin: 0 0 10px; }
+  .rate { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .rate strong { font-size: 1.25rem; }
+  .breakdown { background: #f6f6f4; border-radius: 8px; padding: 12px 14px; margin-top: 16px; font-size: 0.95rem; }
+  .note { font-size: 0.9rem; color: #555; margin-top: 20px; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; }
+</style>
+<main>
+  <h1>Freelance Rate Calculator</h1>
+  <p class="sub">Work out the hourly rate you need to hit your income goal — after expenses and tax. No sign-up. Nothing leaves your browser.</p>
+
+  <form id="calc-form">
+    <label for="income">Desired take-home income per year ($)
+      <span class="hint">The money you want to keep, after tax and expenses.</span></label>
+    <input id="income" type="number" min="0" step="100" value="60000" required>
+
+    <label for="expenses">Business expenses per year ($)
+      <span class="hint">Software, equipment, insurance, and other costs. Enter 0 if none.</span></label>
+    <input id="expenses" type="number" min="0" step="100" value="5000" required>
+
+    <label for="tax">Tax rate (%)
+      <span class="hint">Your effective tax rate, not your top bracket. 0–90.</span></label>
+    <input id="tax" type="number" min="0" max="90" step="1" value="20" required>
+
+    <label for="hours">Billable hours per week</label>
+    <input id="hours" type="number" min="1" max="80" step="0.5" value="30" required>
+
+    <label for="weeks">Weeks worked per year</label>
+    <input id="weeks" type="number" min="1" max="52" step="1" value="48" required>
+
+    <label for="project-hours">Project estimate (hours)
+      <span class="hint">How many hours will this project take? Used only for the project rate.</span></label>
+    <input id="project-hours" type="number" min="0" step="0.5" value="10" required>
+
+    <button type="submit">Calculate my rate</button>
+    <p id="error" role="alert"></p>
+  </form>
+
+  <section id="results" aria-live="polite">
+    <h2>Your rates</h2>
+    <div class="rate"><span>Hourly rate</span><strong id="hourly">$0.00</strong></div>
+    <div class="rate"><span>Day rate (8 hours)</span><strong id="daily">$0.00</strong></div>
+    <div class="rate"><span>Project rate</span><strong id="project">$0.00</strong></div>
+    <div class="breakdown" id="breakdown"></div>
+  </section>
+
+  <p class="note"><strong>How it works.</strong> Total needed before tax = (take-home income + expenses) ÷ (1 − tax rate). Billable hours per year = hours per week × weeks per year. Hourly rate = total needed ÷ billable hours. Day rate = hourly rate × 8. Project rate = hourly rate × project hours.</p>
+  <p class="note">This is a planning tool, not tax or financial advice. Tax rules differ by country and by situation. Check with a local accountant if you are unsure.</p>
+  <p class="note">Built and tested by Tested AI Micro Tools. Version 1.0, December 2026.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+  var errorEl = document.getElementById("error");
+  var resultsEl = document.getElementById("results");
+
+  function money(n) {
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function num(id) {
+    return Number(document.getElementById(id).value);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    errorEl.textContent = "";
+
+    var income = num("income");
+    var expenses = num("expenses");
+    var taxPct = num("tax");
+    var hoursPerWeek = num("hours");
+    var weeks = num("weeks");
+    var projectHours = num("project-hours");
+
+    // Validation. Number("") is 0, so required fields plus these checks
+    // catch empty or nonsensical input instead of silently using 0.
+    if (!isFinite(income) || income < 0) { errorEl.textContent = "Enter a take-home income of $0 or more."; return; }
+    if (!isFinite(expenses) || expenses < 0) { errorEl.textContent = "Enter expenses of $0 or more."; return; }
+    if (!isFinite(taxPct) || taxPct < 0 || taxPct > 90) { errorEl.textContent = "Enter a tax rate between 0 and 90 percent."; return; }
+    if (!isFinite(hoursPerWeek) || hoursPerWeek <= 0 || hoursPerWeek > 80) { errorEl.textContent = "Enter billable hours per week between 1 and 80."; return; }
+    if (!isFinite(weeks) || weeks <= 0 || weeks > 52) { errorEl.textContent = "Enter weeks worked per year between 1 and 52."; return; }
+    if (!isFinite(projectHours) || projectHours < 0) { errorEl.textContent = "Enter a project estimate of 0 hours or more."; return; }
+
+    var billableHours = hoursPerWeek * weeks;
+    // Gross up for tax: if tax is 20%, you keep 80 cents of each dollar,
+    // so you must earn (income + expenses) / 0.80 before tax.
+    var totalNeeded = (income + expenses) / (1 - taxPct / 100);
+    var hourly = totalNeeded / billableHours;
+    var daily = hourly * 8;
+    var project = hourly * projectHours;
+
+    document.getElementById("hourly").textContent = money(hourly);
+    document.getElementById("daily").textContent = money(daily);
+    document.getElementById("project").textContent = money(project);
+    document.getElementById("breakdown").innerHTML =
+      "You need <strong>" + money(totalNeeded) + "</strong> before tax " +
+      "to keep " + money(income) + " after " + money(expenses) + " of expenses and " +
+      taxPct + "% tax.<br>Billable hours per year: <strong>" +
+      billableHours.toLocaleString("en-US") + "</strong> (" +
+      hoursPerWeek + " hours × " + weeks + " weeks).";
+    resultsEl.style.display = "block";
+  });
+})();
+</script>
+</div><p>More context and templates: <a href='https://tested-ai-micro-tools.blogspot.com/p/freelance-rate-calculator.html'>read the guide on the blog</a>.</p></main>
+<footer>Free tools from <a href="https://practical-calculators.blogspot.com">Practical Calculators</a> and <a href="https://tested-ai-micro-tools.blogspot.com">Tested AI Micro Tools</a>. Educational estimates only — check your contract and local rules before acting.</footer>
+</body></html>

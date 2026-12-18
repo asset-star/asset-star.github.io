@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-Even Billable Hours Calculator — Practical Calculators</title><meta name="description" content="Billable hours needed to cover fixed costs and target pay."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;color:#1a1a1a;background:#f6f6f4;margin:0}header{background:#102a43;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:400;margin-left:16px;font-size:.95rem}main{max-width:760px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0}.card a{color:#0b5cad}footer{max-width:760px;margin:0 auto;padding:18px;color:#555;font-size:.9rem;border-top:1px solid #ddd}.disc{background:#fff8e1;border:1px solid #e6c87a;border-radius:8px;padding:10px 14px;font-size:.92rem}</style></head>
+<body><header><a href="/">Practical Calculators · Tested AI Micro Tools</a><nav style="display:inline"><a href="/">Tools</a><a href="https://practical-calculators.blogspot.com">Blog</a></nav></header>
+<main><h1>Break-Even Billable Hours Calculator</h1><p>Billable hours needed to cover fixed costs and target pay.</p><div class='card'><!-- Break-even billable-hours calculator for Practical Calculators post 3.
+     Self-contained, runs in browser, no data leaves the page.
+     Verified 2026-12-15: fixed $2,400, target pay $4,000, rate $85,
+     direct cost $5/hr, capacity 100 hrs = contribution $80/hr,
+     30.0 hrs to cover costs, 80.0 hrs incl. pay, $6,800 revenue, 80% capacity. -->
+<div class="pc-calc" style="border:1px solid #ddd;border-radius:8px;padding:16px;max-width:480px;font-family:inherit">
+  <label>Monthly fixed costs ($)<br><input id="pc-fixed" type="number" value="2400" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Your target monthly pay, gross ($)<br><input id="pc-pay" type="number" value="4000" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Hourly rate clients actually pay ($)<br><input id="pc-rate" type="number" value="85" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Direct cost per billable hour ($)<br><input id="pc-var" type="number" value="5" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Billable hours you have per month<br><input id="pc-cap" type="number" value="100" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <div id="pc-out" style="font-size:1.05em;line-height:1.6"></div>
+  <p style="font-size:.85em;color:#666;margin:8px 0 0">Runs in your browser; nothing you type is sent anywhere.</p>
+</div>
+<script>
+(function(){
+  var fixed=document.getElementById('pc-fixed'),pay=document.getElementById('pc-pay'),
+      rate=document.getElementById('pc-rate'),vc=document.getElementById('pc-var'),
+      cap=document.getElementById('pc-cap'),out=document.getElementById('pc-out');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var f=parseFloat(fixed.value),p=parseFloat(pay.value),r=parseFloat(rate.value),
+        v=parseFloat(vc.value),c=parseFloat(cap.value);
+    if(!(f>=0)||!(p>=0)||!(r>0)||!(v>=0)||!(c>0)||!(r>v)){
+      out.textContent='Enter your costs, pay target, rate, direct cost and capacity (rate must be more than direct cost per hour).';return;}
+    var contrib=r-v, hrsCosts=f/contrib, hrsPay=(f+p)/contrib,
+        revenue=hrsPay*r, share=hrsPay/c*100;
+    out.innerHTML='Contribution per billable hour: <strong>'+fmt(contrib)+'</strong><br>'+
+      'Hours to cover costs alone: <strong>'+hrsCosts.toFixed(1)+'</strong><br>'+
+      'Hours to also pay yourself: <strong>'+hrsPay.toFixed(1)+'</strong><br>'+
+      'Revenue needed at that point: <strong>'+fmt(revenue)+'</strong><br>'+
+      'Share of your billable capacity: <strong>'+share.toFixed(0)+'%</strong>';
+  }
+  [fixed,pay,rate,vc,cap].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</div><p>More context and templates: <a href='https://practical-calculators.blogspot.com'>read the guide on the blog</a>.</p></main>
+<footer>Free tools from <a href="https://practical-calculators.blogspot.com">Practical Calculators</a> and <a href="https://tested-ai-micro-tools.blogspot.com">Tested AI Micro Tools</a>. Educational estimates only — check your contract and local rules before acting.</footer>
+</body></html>

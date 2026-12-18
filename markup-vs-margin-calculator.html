@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markup vs Margin Calculator — Practical Calculators</title><meta name="description" content="Convert between markup and margin without mixing them up."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;color:#1a1a1a;background:#f6f6f4;margin:0}header{background:#102a43;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:400;margin-left:16px;font-size:.95rem}main{max-width:760px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0}.card a{color:#0b5cad}footer{max-width:760px;margin:0 auto;padding:18px;color:#555;font-size:.9rem;border-top:1px solid #ddd}.disc{background:#fff8e1;border:1px solid #e6c87a;border-radius:8px;padding:10px 14px;font-size:.92rem}</style></head>
+<body><header><a href="/">Practical Calculators · Tested AI Micro Tools</a><nav style="display:inline"><a href="/">Tools</a><a href="https://practical-calculators.blogspot.com">Blog</a></nav></header>
+<main><h1>Markup vs Margin Calculator</h1><p>Convert between markup and margin without mixing them up.</p><div class='card'><!-- Markup vs margin calculator for Practical Calculators post 4.
+     Self-contained, runs in browser, no data leaves the page.
+     Verified 2026-12-16: cost $60, markup 50% = price $90, profit $30,
+     margin 33.3%; margin 50% = price $120, markup 100%. -->
+<div class="pc-calc" style="border:1px solid #ddd;border-radius:8px;padding:16px;max-width:480px;font-family:inherit">
+  <label>All-in cost ($)<br><input id="pc-cost" type="number" value="60" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Your target percentage (%)<br><input id="pc-pct" type="number" value="50" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>That percentage is a<br>
+    <select id="pc-kind" style="width:100%;padding:8px;margin:4px 0 12px">
+      <option value="markup" selected>Markup on cost</option>
+      <option value="margin">Margin on price</option>
+    </select></label>
+  <div id="pc-out" style="font-size:1.05em;line-height:1.6"></div>
+  <p style="font-size:.85em;color:#666;margin:8px 0 0">Runs in your browser; nothing you type is sent anywhere.</p>
+</div>
+<script>
+(function(){
+  var cost=document.getElementById('pc-cost'),pct=document.getElementById('pc-pct'),
+      kind=document.getElementById('pc-kind'),out=document.getElementById('pc-out');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var c=parseFloat(cost.value),p=parseFloat(pct.value)/100;
+    if(!(c>0)||!(p>=0)||(kind.value==='margin'&&p>=1)){
+      out.textContent='Enter a cost above zero and a percentage (a margin must be under 100%).';return;}
+    var price,markup,margin;
+    if(kind.value==='markup'){price=c*(1+p);markup=p;margin=p/(1+p);}
+    else{price=c/(1-p);margin=p;markup=p/(1-p);}
+    var profit=price-c;
+    out.innerHTML='Price to charge: <strong>'+fmt(price)+'</strong><br>'+
+      'Profit: <strong>'+fmt(profit)+'</strong><br>'+
+      'Markup on cost: <strong>'+(markup*100).toFixed(1)+'%</strong><br>'+
+      'Margin on price: <strong>'+(margin*100).toFixed(1)+'%</strong>';
+  }
+  [cost,pct,kind].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+  calc();
+})();
+</script>
+</div><p>More context and templates: <a href='https://practical-calculators.blogspot.com'>read the guide on the blog</a>.</p></main>
+<footer>Free tools from <a href="https://practical-calculators.blogspot.com">Practical Calculators</a> and <a href="https://tested-ai-micro-tools.blogspot.com">Tested AI Micro Tools</a>. Educational estimates only — check your contract and local rules before acting.</footer>
+</body></html>

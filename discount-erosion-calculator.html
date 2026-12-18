@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discount Erosion Calculator — Practical Calculators</title><meta name="description" content="How a discount eats margin, and the extra volume needed to recover."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;color:#1a1a1a;background:#f6f6f4;margin:0}header{background:#102a43;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:400;margin-left:16px;font-size:.95rem}main{max-width:760px;margin:0 auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0}.card a{color:#0b5cad}footer{max-width:760px;margin:0 auto;padding:18px;color:#555;font-size:.9rem;border-top:1px solid #ddd}.disc{background:#fff8e1;border:1px solid #e6c87a;border-radius:8px;padding:10px 14px;font-size:.92rem}</style></head>
+<body><header><a href="/">Practical Calculators · Tested AI Micro Tools</a><nav style="display:inline"><a href="/">Tools</a><a href="https://practical-calculators.blogspot.com">Blog</a></nav></header>
+<main><h1>Discount Erosion Calculator</h1><p>How a discount eats margin, and the extra volume needed to recover.</p><div class='card'><!-- Discount-erosion calculator for Practical Calculators post 5.
+     Self-contained, runs in browser, no data leaves the page.
+     Verified 2026-12-17: price $2,000, cost $1,400, discount 10%,
+     margin floor 20% = margin before 30.0%, discounted price $1,800,
+     profit $600 -> $400, margin after 22.2%, extra volume +50%,
+     break-even discount 30.0%, lowest price at floor $1,750,
+     largest discount holding the floor 12.5%. -->
+<div class="pc-calc" style="border:1px solid #ddd;border-radius:8px;padding:16px;max-width:480px;font-family:inherit">
+  <label>Original price ($)<br><input id="pc-price" type="number" value="2000" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>All-in cost of the job ($)<br><input id="pc-cost" type="number" value="1400" min="0" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Discount you are considering (%)<br><input id="pc-disc" type="number" value="10" min="0" max="100" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <label>Lowest margin you will accept — your floor (%)<br><input id="pc-floor" type="number" value="20" min="0" max="99" step="any" style="width:100%;padding:8px;margin:4px 0 12px"></label>
+  <div id="pc-out" style="font-size:1.05em;line-height:1.6"></div>
+  <p style="font-size:.85em;color:#666;margin:8px 0 0">Runs in your browser; nothing you type is sent anywhere.</p>
+</div>
+<script>
+(function(){
+  var price=document.getElementById('pc-price'),cost=document.getElementById('pc-cost'),
+      disc=document.getElementById('pc-disc'),floor=document.getElementById('pc-floor'),
+      out=document.getElementById('pc-out');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function pct(n){return n.toFixed(1)+'%';}
+  function calc(){
+    var p=parseFloat(price.value),c=parseFloat(cost.value),
+        d=parseFloat(disc.value)/100,f=parseFloat(floor.value)/100;
+    if(!(p>0)||!(c>=0)||!(d>=0)||!(d<1)||!(f>=0)||!(f<1)){
+      out.textContent='Enter a price, cost, discount and margin floor (discount and floor below 100%).';return;}
+    var profitBefore=p-c, marginBefore=profitBefore/p,
+        newPrice=p*(1-d), profitAfter=newPrice-c,
+        marginAfter=newPrice>0?profitAfter/newPrice:0,
+        lowestAtFloor=c/(1-f), maxDiscAtFloor=1-lowestAtFloor/p,
+        html='';
+    html+='Margin before discount: <strong>'+pct(marginBefore*100)+'</strong> ('+fmt(profitBefore)+' profit)<br>';
+    html+='Price after discount: <strong>'+fmt(newPrice)+'</strong><br>';
+    html+='Profit after discount: <strong>'+fmt(profitAfter)+'</strong> ('+pct(marginAfter*100)+' margin)<br>';
+    if(profitAfter>0&&profitBefore>0){
+      html+='Extra volume needed to keep total profit: <strong>+'+pct((profitBefore/profitAfter-1)*100)+'</strong><br>';
+    }else if(profitAfter<=0){
+      html+='Extra volume needed: <strong>impossible — this discount leaves no profit to multiply</strong><br>';
+    }
+    html+='Break-even discount (profit hits zero): <strong>'+pct(marginBefore*100)+'</strong><br>';
+    html+='Lowest price that holds your floor: <strong>'+fmt(lowestAtFloor)+'</strong><br>';
+    html+='Largest discount that holds your floor: <strong>'+(maxDiscAtFloor>=0?pct(maxDiscAtFloor*100):'none — the full price is already below your floor')+'</strong>';
+    out.innerHTML=html;
+  }
+  [price,cost,disc,floor].forEach(function(el){el.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</div><p>More context and templates: <a href='https://practical-calculators.blogspot.com'>read the guide on the blog</a>.</p></main>
+<footer>Free tools from <a href="https://practical-calculators.blogspot.com">Practical Calculators</a> and <a href="https://tested-ai-micro-tools.blogspot.com">Tested AI Micro Tools</a>. Educational estimates only — check your contract and local rules before acting.</footer>
+</body></html>
